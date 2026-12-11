@@ -1,0 +1,118 @@
+[gd_scene format=3 uid="uid://dae78t2vmj4ow"]
+
+[ext_resource type="Script" uid="uid://bxv8cl0kqf5hi" path="res://scripts/Shop.gd" id="1_ec5oe"]
+[ext_resource type="Script" uid="uid://dlext1mbqpcbh" path="res://scripts/ExitShop.gd" id="1_rgcs7"]
+[ext_resource type="Script" uid="uid://xk6nldoevof0" path="res://scripts/ClickUpgrade.gd" id="2_t4md6"]
+[ext_resource type="Script" uid="uid://d3c5k0x3unesc" path="res://scripts/AutoUpgrade.gd" id="3_cimqq"]
+
+[node name="Control" type="Control" unique_id=628689659]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ec5oe")
+
+[node name="BuyingClick" type="Button" parent="." unique_id=1076929526]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -250.0
+offset_top = 400.0
+offset_right = 250.0
+offset_bottom = 700.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 40
+text = "UPGRADE CLICKPOWER"
+script = ExtResource("2_t4md6")
+
+[node name="Shop" type="Label" parent="." unique_id=1961209540]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -162.0
+offset_right = 162.0
+offset_bottom = 165.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 120
+text = "SHOP"
+
+[node name="ByingAuto" type="Button" parent="." unique_id=2146939398]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -250.0
+offset_top = 1000.0
+offset_right = 250.0
+offset_bottom = 1300.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 40
+text = "UPGRADE AUTOMINING"
+script = ExtResource("3_cimqq")
+
+[node name="PriceClick" type="Label" parent="." unique_id=771469180]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -34.5
+offset_top = 700.0
+offset_right = 34.5
+offset_bottom = 865.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 120
+text = "0"
+
+[node name="PriceAuto" type="Label" parent="." unique_id=553169407]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -34.5
+offset_top = 1300.0
+offset_right = 34.5
+offset_bottom = 1465.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 120
+text = "0"
+
+[node name="ExitShop" type="Button" parent="." unique_id=1578525673]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -250.0
+offset_top = -370.0
+offset_right = 250.0
+offset_bottom = -70.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 120
+text = "EXIT"
+script = ExtResource("1_rgcs7")
+
+[node name="CoinLabel" type="Label" parent="." unique_id=1937400804]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -34.5
+offset_top = 165.0
+offset_right = 34.5
+offset_bottom = 330.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 120
+text = "0"
+
+[connection signal="pressed" from="BuyingClick" to="BuyingClick" method="_on_pressed"]
+[connection signal="pressed" from="ByingAuto" to="ByingAuto" method="_on_pressed"]
+[connection signal="pressed" from="ExitShop" to="ExitShop" method="_on_pressed"]

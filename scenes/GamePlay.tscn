@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://dg0e1k82fr8pn"]
+
+[ext_resource type="Script" uid="uid://dah7gnpb8ijmh" path="res://scripts/GamePlay.gd" id="1_tb18q"]
+[ext_resource type="Script" uid="uid://d1dccxpghydk8" path="res://scripts/ClickButton.gd" id="2_nqbmw"]
+[ext_resource type="Script" uid="uid://dnj6tewkbfoc0" path="res://scripts/ShopButton.gd" id="3_nqbmw"]
+
+[node name="Control" type="Control" unique_id=725830093]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_tb18q")
+
+[node name="ClickButton" type="Button" parent="." unique_id=1262051190]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -440.0
+offset_top = -370.0
+offset_right = 440.0
+offset_bottom = -70.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 120
+text = "CLICK"
+script = ExtResource("2_nqbmw")
+
+[node name="ShopButton" type="Button" parent="." unique_id=991118731]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -440.0
+offset_top = -600.0
+offset_right = 440.06
+offset_bottom = -389.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 120
+text = "SHOP"
+script = ExtResource("3_nqbmw")
+
+[node name="CoinLabel" type="Label" parent="." unique_id=444304183]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -34.5
+offset_top = 50.0
+offset_right = 34.5
+offset_bottom = 215.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 120
+text = "0"
+
+[connection signal="pressed" from="ClickButton" to="ClickButton" method="_on_pressed"]
+[connection signal="pressed" from="ShopButton" to="ShopButton" method="_on_pressed"]
