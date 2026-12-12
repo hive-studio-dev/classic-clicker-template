@@ -21,6 +21,7 @@ GameManager="*uid://cy7ksexrcegtu"
 FormatManager="*uid://dbegfi8igy76v"
 PriceManager="*uid://btxow5r2mb5lq"
 AutoMinerManager="*uid://bgbixboch7jou"
+SaveManager="*uid://c7c7mnhntci0v"
 
 [display]
 

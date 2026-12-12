@@ -3,7 +3,7 @@ extends Node
 func format_number(number: float) -> String:
 	if number < 1000:
 		return str(int(number))
-	
+		
 	var suffixes = ["", "K", "M", "B", "AA", "AB", "AC", "AD", "AE", "AF", "AG", "AH", "AI", "AJ", "AK", "AL", "AM", "AN", "AO", "AP", "AQ", "AR", "AS", "AT", "AU", "AV", "AW", "AX", "AY", "AZ"] 
 	var suffix_index = 0
 	# max number 10^308 ~ , please use plugin BigNumber

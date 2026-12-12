@@ -10,9 +10,9 @@ func _ready() -> void:
 	miner_timer.timeout.connect(miner_timer_out)
 
 func _process(_delta: float) -> void:
-	if GameManager.miner_active and miner_timer.is_stopped():
+	if GameManager.miner_active == true and miner_timer.is_stopped():
 		miner_timer.start()
 
 func miner_timer_out():
-	GameManager.coins += GameManager.auto_power
+	GameManager.coins += GameManager.income_per_second
 	miner_tick.emit()
