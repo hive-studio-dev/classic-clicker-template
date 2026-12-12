@@ -1,6 +1,8 @@
 extends Node
 
 const SAVE_PATH = "user://save.json"
+var offline_income: int = 0
+var seconds_offline_total: int = 0
 
 func save_data(data: Dictionary):
 	var file = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
@@ -34,7 +36,8 @@ func save_game():
 		"auto_level": GameManager.auto_level,
 		"income_per_second": GameManager.income_per_second,
 		"click_power": GameManager.click_power,
-		"miner_active": GameManager.miner_active
+		"miner_active": GameManager.miner_active,
+		"last_save_time": Time.get_unix_time_from_system()
 	}
 
 	save_data(data)
@@ -51,3 +54,14 @@ func load_game():
 	GameManager.income_per_second = data.get("income_per_second", 0)
 	GameManager.click_power = data.get("click_power", 1)
 	GameManager.miner_active = data.get("miner_active", false)
+	
+	var last_save_time = data.get("last_save_time", 0)
+	if last_save_time > 0:
+		var current_time = Time.get_unix_time_from_system()
+		var seconds_offline = current_time - last_save_time
+		var max_seconds = 7200
+		if seconds_offline > max_seconds:
+			seconds_offline = max_seconds
+		offline_income = GameManager.income_per_second * seconds_offline
+		seconds_offline_total = seconds_offline
+		GameManager.coins += offline_income 
