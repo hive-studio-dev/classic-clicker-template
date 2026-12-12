@@ -14,6 +14,7 @@ func save_time_out():
 	SaveManager.save_game()
 	
 var coins: float = 0
+var gems: float = 0
 
 var click_multiplier = 1.15
 const BASE_POWER = 1

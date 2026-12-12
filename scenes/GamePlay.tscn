@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://dah7gnpb8ijmh" path="res://scripts/GamePlay.gd" id="1_tb18q"]
 [ext_resource type="Script" uid="uid://d1dccxpghydk8" path="res://scripts/ClickButton.gd" id="2_nqbmw"]
 [ext_resource type="Script" uid="uid://dnj6tewkbfoc0" path="res://scripts/ShopButton.gd" id="3_nqbmw"]
-[ext_resource type="Script" uid="uid://lgy3bn65vxot" path="res://scenes/button.gd" id="4_a6002"]
 
 [node name="Control" type="Control" unique_id=725830093]
 layout_mode = 3
@@ -64,12 +63,5 @@ grow_horizontal = 2
 theme_override_font_sizes/font_size = 120
 text = "0"
 
-[node name="Button" type="Button" parent="." unique_id=1466148274]
-layout_mode = 0
-offset_right = 94.0
-offset_bottom = 109.0
-script = ExtResource("4_a6002")
-
 [connection signal="pressed" from="ClickButton" to="ClickButton" method="_on_pressed"]
 [connection signal="pressed" from="ShopButton" to="ShopButton" method="_on_pressed"]
-[connection signal="pressed" from="Button" to="Button" method="_on_pressed"]
