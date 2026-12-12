@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://dlext1mbqpcbh" path="res://scripts/ExitShop.gd" id="1_rgcs7"]
 [ext_resource type="Script" uid="uid://xk6nldoevof0" path="res://scripts/ClickUpgrade.gd" id="2_t4md6"]
 [ext_resource type="Script" uid="uid://d3c5k0x3unesc" path="res://scripts/AutoUpgrade.gd" id="3_cimqq"]
+[ext_resource type="Script" uid="uid://djxnemr3m0rc0" path="res://scripts/ByingPrestige.gd" id="4_yltc6"]
 
 [node name="Control" type="Control" unique_id=628689659]
 layout_mode = 3
@@ -14,105 +15,115 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ec5oe")
 
-[node name="BuyingClick" type="Button" parent="." unique_id=1076929526]
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1556998945]
+layout_mode = 0
+offset_right = 1081.0
+offset_bottom = 1918.0
+
+[node name="Control" type="Control" parent="ScrollContainer" unique_id=1461686772]
+custom_minimum_size = Vector2(1080, 3000)
+layout_mode = 2
+
+[node name="BuyingClick" type="Button" parent="ScrollContainer/Control" unique_id=1076929526]
 layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -250.0
+offset_left = 290.0
 offset_top = 400.0
-offset_right = 250.0
+offset_right = 790.0
 offset_bottom = 700.0
-grow_horizontal = 2
 theme_override_font_sizes/font_size = 40
 text = "UPGRADE CLICKPOWER"
 script = ExtResource("2_t4md6")
 
-[node name="Shop" type="Label" parent="." unique_id=1961209540]
+[node name="Shop" type="Label" parent="ScrollContainer/Control" unique_id=1961209540]
 layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -162.0
-offset_right = 162.0
+offset_left = 378.0
+offset_right = 702.0
 offset_bottom = 165.0
-grow_horizontal = 2
 theme_override_font_sizes/font_size = 120
 text = "SHOP"
 
-[node name="ByingAuto" type="Button" parent="." unique_id=2146939398]
+[node name="ByingAuto" type="Button" parent="ScrollContainer/Control" unique_id=2146939398]
 layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -250.0
+offset_left = 290.0
 offset_top = 1000.0
-offset_right = 250.0
+offset_right = 790.0
 offset_bottom = 1300.0
-grow_horizontal = 2
 theme_override_font_sizes/font_size = 40
 text = "UPGRADE AUTOMINING"
 script = ExtResource("3_cimqq")
 
-[node name="PriceClick" type="Label" parent="." unique_id=771469180]
+[node name="ByingPrestige" type="Button" parent="ScrollContainer/Control" unique_id=260536451]
+layout_mode = 0
+offset_left = 290.0
+offset_top = 1500.0
+offset_right = 790.0
+offset_bottom = 1800.0
+theme_override_font_sizes/font_size = 40
+text = "UPGRADE AUTOMINING"
+script = ExtResource("4_yltc6")
+
+[node name="PriceClick" type="Label" parent="ScrollContainer/Control" unique_id=771469180]
 unique_name_in_owner = true
 layout_mode = 1
-anchors_preset = 5
+anchors_preset = 8
 anchor_left = 0.5
+anchor_top = 0.5
 anchor_right = 0.5
+anchor_bottom = 0.5
 offset_left = -34.5
-offset_top = 700.0
+offset_top = -800.0
 offset_right = 34.5
-offset_bottom = 865.0
+offset_bottom = -635.0
 grow_horizontal = 2
+grow_vertical = 2
 theme_override_font_sizes/font_size = 120
 text = "0"
 
-[node name="PriceAuto" type="Label" parent="." unique_id=553169407]
+[node name="PriceAuto" type="Label" parent="ScrollContainer/Control" unique_id=553169407]
 unique_name_in_owner = true
 layout_mode = 1
-anchors_preset = 5
+anchors_preset = 8
 anchor_left = 0.5
+anchor_top = 0.5
 anchor_right = 0.5
+anchor_bottom = 0.5
 offset_left = -34.5
-offset_top = 1300.0
+offset_top = -200.0
 offset_right = 34.5
-offset_bottom = 1465.0
+offset_bottom = -35.0
 grow_horizontal = 2
+grow_vertical = 2
 theme_override_font_sizes/font_size = 120
 text = "0"
 
-[node name="ExitShop" type="Button" parent="." unique_id=1578525673]
+[node name="ExitShop" type="Button" parent="ScrollContainer/Control" unique_id=1578525673]
+visible = false
 layout_mode = 1
-anchors_preset = 7
+anchors_preset = 8
 anchor_left = 0.5
-anchor_top = 1.0
+anchor_top = 0.5
 anchor_right = 0.5
-anchor_bottom = 1.0
+anchor_bottom = 0.5
 offset_left = -250.0
-offset_top = -370.0
 offset_right = 250.0
-offset_bottom = -70.0
+offset_bottom = 300.0
 grow_horizontal = 2
-grow_vertical = 0
+grow_vertical = 2
 theme_override_font_sizes/font_size = 120
 text = "EXIT"
 script = ExtResource("1_rgcs7")
 
-[node name="CoinLabel" type="Label" parent="." unique_id=1937400804]
+[node name="CoinLabel" type="Label" parent="ScrollContainer/Control" unique_id=1937400804]
 unique_name_in_owner = true
 layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -34.5
+offset_left = 505.5
 offset_top = 165.0
-offset_right = 34.5
+offset_right = 574.5
 offset_bottom = 330.0
-grow_horizontal = 2
 theme_override_font_sizes/font_size = 120
 text = "0"
 
-[connection signal="pressed" from="BuyingClick" to="BuyingClick" method="_on_pressed"]
-[connection signal="pressed" from="ByingAuto" to="ByingAuto" method="_on_pressed"]
-[connection signal="pressed" from="ExitShop" to="ExitShop" method="_on_pressed"]
+[connection signal="pressed" from="ScrollContainer/Control/BuyingClick" to="ScrollContainer/Control/BuyingClick" method="_on_pressed"]
+[connection signal="pressed" from="ScrollContainer/Control/ByingAuto" to="ScrollContainer/Control/ByingAuto" method="_on_pressed"]
+[connection signal="pressed" from="ScrollContainer/Control/ByingPrestige" to="ScrollContainer/Control/ByingPrestige" method="_on_pressed"]
+[connection signal="pressed" from="ScrollContainer/Control/ExitShop" to="ScrollContainer/Control/ExitShop" method="_on_pressed"]

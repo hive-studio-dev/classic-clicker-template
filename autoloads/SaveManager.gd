@@ -49,8 +49,8 @@ func load_game():
 		return
 	
 	GameManager.coins = data.get("coins", 0)
-	GameManager.click_level = data.get("click_level", 1)
-	GameManager.auto_level = data.get("auto_level", 1)
+	GameManager.click_level = data.get("click_level", 0)
+	GameManager.auto_level = data.get("auto_level", 0)
 	GameManager.income_per_second = data.get("income_per_second", 0)
 	GameManager.click_power = data.get("click_power", 1)
 	GameManager.miner_active = data.get("miner_active", false)

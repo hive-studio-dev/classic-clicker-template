@@ -18,8 +18,10 @@ var coins: float = 0
 var click_multiplier = 1.15
 const BASE_POWER = 1
 var click_power = 1
-var click_level = 1
+var click_level = 0
 
 var income_per_second = 0
-var auto_level = 1
+var auto_level = 0
 var miner_active = false
+
+var prestige_count = 0
